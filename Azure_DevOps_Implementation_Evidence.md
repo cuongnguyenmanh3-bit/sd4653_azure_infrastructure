@@ -21,17 +21,31 @@ kubectl get nodes
 
 **Evidence:**
 
+> **1.** GitHub repository containing the Terraform infrastructure configuration and state files.
+
 <img width="1861" height="748" alt="image" src="https://github.com/user-attachments/assets/13db2a3d-22f1-4f47-b360-793ed40db2f8" />
+
+> **2.** Terraform execution plan showing the AKS cluster to be created and the existing Azure resources being refreshed.
 
 <img width="1862" height="961" alt="image" src="https://github.com/user-attachments/assets/2367cbeb-f89c-4d0f-aa1e-081ff22fd23a" />
 
+> **3.** Terraform apply displaying the planned AKS cluster configuration.
+
 <img width="1827" height="967" alt="image" src="https://github.com/user-attachments/assets/7c6e80dd-55d9-4f3e-b611-b56f4e890aa4" />
+
+> **4.** Terraform apply completing the AKS cluster creation and displaying resource outputs.
 
 <img width="1854" height="791" alt="image" src="https://github.com/user-attachments/assets/50980022-f39c-4165-bd50-5aed551232ec" />
 
+> **5.** Azure CLI listing the container registry, virtual network, and AKS cluster with succeeded status.
+
 <img width="1210" height="189" alt="image" src="https://github.com/user-attachments/assets/83977664-e820-4985-8f9c-bc7afffbbf1d" />
 
+> **6.** AKS credentials configured with `kubectl`, the worker node reported as `Ready`, and Kubernetes namespaces listed.
+
 <img width="1029" height="271" alt="image" src="https://github.com/user-attachments/assets/1e648269-8240-4b59-a6bb-bc565feaf295" />
+
+> **7.** Azure portal resource list showing the AKS cluster, ACR, and virtual network.
 
 <img width="1904" height="654" alt="image" src="https://github.com/user-attachments/assets/c790d7d5-67e9-4095-8afe-852cc503539b" />
 
@@ -42,7 +56,11 @@ Configure an Azure Pipeline that checks out the source code, builds the `fronten
 
 **Evidence:**
 
+> **1.** Azure CLI listing the `frontend` and `backend` repositories in ACR.
+
 <img width="958" height="132" alt="image" src="https://github.com/user-attachments/assets/5a5cd60b-77aa-4607-8b26-baf1c5238613" />
+
+> **2.** Azure DevOps pipeline editor showing the CI YAML and Docker image build tasks.
 
 <img width="1912" height="952" alt="image" src="https://github.com/user-attachments/assets/37c832c5-222f-4f32-846a-0dfdea87a216" />
 
@@ -58,11 +76,21 @@ kubectl get svc -n sd4653
 
 **Evidence:**
 
+> **1.** Terminal output showing Kubernetes services and their ClusterIP or LoadBalancer addresses.
+
 <img width="922" height="112" alt="image" src="https://github.com/user-attachments/assets/4fc9dbb7-d4c7-467c-83c2-9289134e8036" />
 
+> **2.** Deployed Todo web application opened through the external Azure Load Balancer IP.
+
 <img width="1906" height="321" alt="image" src="https://github.com/user-attachments/assets/8314d88c-6e48-410a-8928-531039141efb" />
+> **3.** Azure DevOps build log showing the successful Docker image build and push job.
+
 <img width="1840" height="666" alt="image" src="https://github.com/user-attachments/assets/3dc92101-f633-465b-9b3a-524ce41ac09f" />
+> **4.** Azure DevOps deployment pipeline YAML for installing `kubectl` and deploying manifests to AKS.
+
 <img width="1914" height="957" alt="image" src="https://github.com/user-attachments/assets/e13147ea-b678-4891-8001-76b21ccd73df" />
+> **5.** Azure Pipeline deployment job showing successful checkout, `kubectl` setup, and AKS manifest deployment.
+
 <img width="1910" height="674" alt="image" src="https://github.com/user-attachments/assets/9f23e619-8077-41dc-9977-6e18108e3ce6" />
 
 
@@ -83,15 +111,27 @@ Verify that the application-relevant Prometheus targets are healthy and that Gra
 
 **Evidence:**
 
+> **1.** Helm installation output for deploying the `kube-prometheus-stack` in the `monitoring` namespace.
+
 <img width="1568" height="539" alt="image" src="https://github.com/user-attachments/assets/7b41d732-21ae-4e04-aae0-a98a3f7f4917" />
+
+> **2.** Monitoring namespace pods running successfully after the Helm deployment.
 
 <img width="988" height="183" alt="image" src="https://github.com/user-attachments/assets/5f6f32e5-29f1-4fad-8495-69374eb6b2ed" />
 
+> **3.** Grafana service port-forwarded locally on port `3000`.
+
 <img width="889" height="136" alt="image" src="https://github.com/user-attachments/assets/b69ce480-c761-4a4b-a00c-3ecaffe4daf5" />
+
+> **4.** Grafana metric browser configured with the Prometheus data source.
 
 <img width="1905" height="774" alt="image" src="https://github.com/user-attachments/assets/72a7c555-3852-4f0d-ad9a-add2a178bf35" />
 
+> **5.** Prometheus service port-forwarded locally on port `9090`.
+
 <img width="1314" height="71" alt="image" src="https://github.com/user-attachments/assets/85eac455-26d9-4d7e-b2c5-e653fe66c027" />
+
+> **6.** Prometheus target status page showing Grafana and Alertmanager scrape endpoints as `UP`.
 
 <img width="1871" height="902" alt="image" src="https://github.com/user-attachments/assets/9e6e66ca-5d4c-4a30-9585-8fa58276de84" />
 
