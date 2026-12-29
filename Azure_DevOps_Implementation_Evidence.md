@@ -33,13 +33,8 @@ kubectl get nodes
 
 <img width="1029" height="271" alt="image" src="https://github.com/user-attachments/assets/1e648269-8240-4b59-a6bb-bc565feaf295" />
 
-## 3. Set Up the Azure DevOps Project and Agent
+<img width="1904" height="654" alt="image" src="https://github.com/user-attachments/assets/c790d7d5-67e9-4095-8afe-852cc503539b" />
 
-Create an Azure DevOps project and connect it to the application repository. Add service connections for Azure, ACR, and AKS as needed. Pipelines run on a Microsoft-hosted agent or a self-hosted agent with Docker installed.
-
-**Evidence:**
-
-<img width="1286" height="437" alt="image" src="https://github.com/user-attachments/assets/079d0268-c818-41ee-b359-7520ef3cfa2d" />
 
 ## 4. Configure Azure DevOps CI/CD
 
@@ -48,6 +43,9 @@ Configure an Azure Pipeline that checks out the source code, builds the `fronten
 **Evidence:**
 
 <img width="958" height="132" alt="image" src="https://github.com/user-attachments/assets/5a5cd60b-77aa-4607-8b26-baf1c5238613" />
+
+<img width="1912" height="952" alt="image" src="https://github.com/user-attachments/assets/37c832c5-222f-4f32-846a-0dfdea87a216" />
+
 
 ## 5. Deploy Application to AKS
 
@@ -63,6 +61,12 @@ kubectl get svc -n sd4653
 <img width="922" height="112" alt="image" src="https://github.com/user-attachments/assets/4fc9dbb7-d4c7-467c-83c2-9289134e8036" />
 
 <img width="1906" height="321" alt="image" src="https://github.com/user-attachments/assets/8314d88c-6e48-410a-8928-531039141efb" />
+<img width="1840" height="666" alt="image" src="https://github.com/user-attachments/assets/3dc92101-f633-465b-9b3a-524ce41ac09f" />
+<img width="1914" height="957" alt="image" src="https://github.com/user-attachments/assets/e13147ea-b678-4891-8001-76b21ccd73df" />
+<img width="1910" height="674" alt="image" src="https://github.com/user-attachments/assets/9f23e619-8077-41dc-9977-6e18108e3ce6" />
+
+
+
 
 ## 6. Set Up Prometheus and Grafana to Monitor AKS Resources
 
