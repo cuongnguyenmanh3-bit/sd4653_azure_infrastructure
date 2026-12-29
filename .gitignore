@@ -11,3 +11,9 @@
 # Terraform variables containing secrets
 *.tfvars
 *.tfvars.json
+
+# Terraform
+**/.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
