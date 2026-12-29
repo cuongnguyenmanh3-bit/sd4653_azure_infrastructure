@@ -52,17 +52,136 @@ kubectl get nodes
 
 ## 4. Configure Azure DevOps CI/CD
 
-Configure an Azure Pipeline that checks out the source code, builds the `frontend` and `backend` Docker images, and pushes them to ACR. Review the logs to confirm that every stage completes successfully.
+The CI pipeline builds the `frontend` and `backend` Docker images and pushes them to ACR. The CD pipeline deploys Kubernetes manifests to AKS.
+
+### CI pipeline
+
+Source: [azure-pipelines-ci.yml](https://github.com/cuongnguyenmanh3-bit/sd4653_msa/blob/main/azure-pipelines-ci.yml)
+
+```yaml
+trigger:
+  branches:
+    include:
+      - main
+
+pr:
+  branches:
+    include:
+      - main
+
+pool:
+  vmImage: ubuntu-latest
+
+variables:
+  dockerRegistryServiceConnection: acr-service-connection
+  imageTag: $(Build.BuildId)
+
+stages:
+  - stage: CI
+    displayName: Build and push application images
+    jobs:
+      - job: DockerImages
+        displayName: Frontend and backend Docker images
+        steps:
+          - checkout: self
+
+          - task: Docker@2
+            displayName: Build frontend
+            inputs:
+              command: build
+              containerRegistry: $(dockerRegistryServiceConnection)
+              repository: sd4653/frontend
+              Dockerfile: $(Build.SourcesDirectory)/src/frontend/Dockerfile
+              buildContext: $(Build.SourcesDirectory)/src/frontend
+              tags: |
+                $(imageTag)
+                latest
+
+          - task: Docker@2
+            displayName: Build backend
+            inputs:
+              command: build
+              containerRegistry: $(dockerRegistryServiceConnection)
+              repository: sd4653/backend
+              Dockerfile: $(Build.SourcesDirectory)/src/backend/Dockerfile
+              buildContext: $(Build.SourcesDirectory)/src/backend
+              tags: |
+                $(imageTag)
+                latest
+
+          - task: Docker@2
+            displayName: Push frontend
+            condition: and(succeeded(), ne(variables['Build.Reason'], 'PullRequest'))
+            inputs:
+              command: push
+              containerRegistry: $(dockerRegistryServiceConnection)
+              repository: sd4653/frontend
+              tags: |
+                $(imageTag)
+                latest
+
+          - task: Docker@2
+            displayName: Push backend
+            condition: and(succeeded(), ne(variables['Build.Reason'], 'PullRequest'))
+            inputs:
+              command: push
+              containerRegistry: $(dockerRegistryServiceConnection)
+              repository: sd4653/backend
+              tags: |
+                $(imageTag)
+                latest
+```
+
+### CD pipeline
+
+Source: [azure-pipelines-cd.yml](https://github.com/cuongnguyenmanh3-bit/sd4653_azure_infrastructure/blob/main/pipelines/azure-pipelines-cd.yml)
+
+```yaml
+trigger:
+  branches:
+    include:
+      - main
+  paths:
+    include:
+      - kubernetes/*
+
+pool:
+  vmImage: ubuntu-latest
+
+steps:
+- checkout: self
+
+- task: KubectlInstaller@0
+  inputs:
+    kubectlVersion: latest
+
+- task: KubernetesManifest@1
+  displayName: Deploy to AKS
+  inputs:
+    action: deploy
+    connectionType: azureResourceManager
+    azureSubscriptionConnection: azure-service-connection
+    azureResourceGroup: rg-sd4653-devops
+    kubernetesCluster: aks-sd4653
+    namespace: sd4653
+    manifests: |
+      $(Build.SourcesDirectory)/kubernetes/deployment.yaml
+      $(Build.SourcesDirectory)/kubernetes/service.yaml
+```
 
 **Evidence:**
 
-> **1.** Azure CLI listing the `frontend` and `backend` repositories in ACR.
-
-<img width="958" height="132" alt="image" src="https://github.com/user-attachments/assets/5a5cd60b-77aa-4607-8b26-baf1c5238613" />
-
-> **2.** Azure DevOps pipeline editor showing the CI YAML and Docker image build tasks.
+> **1.** Azure DevOps pipeline editor showing the CI YAML and Docker image build tasks.
 
 <img width="1912" height="952" alt="image" src="https://github.com/user-attachments/assets/37c832c5-222f-4f32-846a-0dfdea87a216" />
+
+> **2.** Azure DevOps build log showing the successful Docker image build and push job.
+
+<img width="1840" height="666" alt="image" src="https://github.com/user-attachments/assets/3dc92101-f633-465b-9b3a-524ce41ac09f" />
+
+> **3.** Azure CLI listing the `frontend` and `backend` repositories in ACR.
+
+<img width="958" height="132" alt="image" src="https://github.com/user-attachments/assets/5a5cd60b-77aa-4607-8b26-baf1c5238613" />
 
 
 ## 5. Deploy Application to AKS
@@ -76,25 +195,21 @@ kubectl get svc -n sd4653
 
 **Evidence:**
 
-> **1.** Terminal output showing Kubernetes services and their ClusterIP or LoadBalancer addresses.
-
-<img width="922" height="112" alt="image" src="https://github.com/user-attachments/assets/4fc9dbb7-d4c7-467c-83c2-9289134e8036" />
-
-> **2.** Deployed Todo web application opened through the external Azure Load Balancer IP.
-
-<img width="1906" height="321" alt="image" src="https://github.com/user-attachments/assets/8314d88c-6e48-410a-8928-531039141efb" />
-> **3.** Azure DevOps build log showing the successful Docker image build and push job.
-
-<img width="1840" height="666" alt="image" src="https://github.com/user-attachments/assets/3dc92101-f633-465b-9b3a-524ce41ac09f" />
-> **4.** Azure DevOps deployment pipeline YAML for installing `kubectl` and deploying manifests to AKS.
+> **1.** Azure DevOps deployment pipeline YAML for installing `kubectl` and deploying manifests to AKS.
 
 <img width="1914" height="957" alt="image" src="https://github.com/user-attachments/assets/e13147ea-b678-4891-8001-76b21ccd73df" />
-> **5.** Azure Pipeline deployment job showing successful checkout, `kubectl` setup, and AKS manifest deployment.
+
+> **2.** Azure Pipeline deployment job showing successful checkout, `kubectl` setup, and AKS manifest deployment.
 
 <img width="1910" height="674" alt="image" src="https://github.com/user-attachments/assets/9f23e619-8077-41dc-9977-6e18108e3ce6" />
 
+> **3.** Terminal output showing Kubernetes services and their ClusterIP or LoadBalancer addresses.
 
+<img width="922" height="112" alt="image" src="https://github.com/user-attachments/assets/4fc9dbb7-d4c7-467c-83c2-9289134e8036" />
 
+> **4.** Deployed Todo web application opened through the external Azure Load Balancer IP.
+
+<img width="1906" height="321" alt="image" src="https://github.com/user-attachments/assets/8314d88c-6e48-410a-8928-531039141efb" />
 
 ## 6. Set Up Prometheus and Grafana to Monitor AKS Resources
 
