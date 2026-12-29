@@ -23,6 +23,7 @@ Provision the AWS infrastructure required to run the CI/CD pipeline and Kubernet
 
 <img width="1854" height="791" alt="image" src="https://github.com/user-attachments/assets/50980022-f39c-4165-bd50-5aed551232ec" />
 
+<img width="1210" height="189" alt="image" src="https://github.com/user-attachments/assets/83977664-e820-4985-8f9c-bc7afffbbf1d" />
 
 
 ## 3. Install Docker and Jenkins
