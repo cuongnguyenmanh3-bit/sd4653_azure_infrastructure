@@ -24,6 +24,7 @@ steps:
     azureSubscriptionConnection: azure-service-connection
     azureResourceGroup: rg-sd4653-devops
     kubernetesCluster: aks-sd4653
+    namespace: sd4653
     manifests: |
       $(Build.SourcesDirectory)/kubernetes/deployment.yaml
       $(Build.SourcesDirectory)/kubernetes/service.yaml
