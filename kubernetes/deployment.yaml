@@ -63,7 +63,7 @@ spec:
     spec:
       containers:
         - name: backend
-          image: YOUR_ACR_NAME.azurecr.io/sd4653/backend:latest
+          image: sd4653acr12345.azurecr.io/sd4653/backend:latest
           imagePullPolicy: Always
           ports:
             - containerPort: 3000
@@ -101,7 +101,7 @@ spec:
     spec:
       containers:
         - name: frontend
-          image: YOUR_ACR_NAME.azurecr.io/sd4653/frontend:latest
+          image: sd4653acr12345.azurecr.io/sd4653/frontend:latest
           imagePullPolicy: Always
           ports:
             - containerPort: 3000
