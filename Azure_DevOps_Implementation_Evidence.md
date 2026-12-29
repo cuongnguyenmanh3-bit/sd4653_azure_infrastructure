@@ -46,6 +46,7 @@ Configure a Jenkins pipeline connected to the application repository. The pipeli
 
 Review the Jenkins console output and stage results to confirm that each configured stage completes successfully. The screenshots below document the pipeline configuration and execution.
 
+<img width="958" height="132" alt="image" src="https://github.com/user-attachments/assets/5a5cd60b-77aa-4607-8b26-baf1c5238613" />
 
 
 ## 5. GitOps Deployment with Argo CD
