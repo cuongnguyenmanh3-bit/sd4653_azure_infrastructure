@@ -40,39 +40,13 @@ Install Docker to support container image builds and Jenkins to automate the bui
 <img width="1286" height="437" alt="image" src="https://github.com/user-attachments/assets/079d0268-c818-41ee-b359-7520ef3cfa2d" />
 
 
-## 4. Set Up the Jenkins CI/CD Pipeline
+## 4. Configure Azure DevOps CI/CD
 
 Configure a Jenkins pipeline connected to the application repository. The pipeline automates the steps required to build and package the application, produce a Docker image, and publish it to the configured container registry. The deployment workflow can then update the Kubernetes manifests in Git so that Argo CD detects the desired application version.
 
 Review the Jenkins console output and stage results to confirm that each configured stage completes successfully. The screenshots below document the pipeline configuration and execution.
 
-**Screenshot 4.1 - Jenkins pipeline evidence 1: captures the initial CI/CD job setup or configuration.**
 
-<img width="1286" height="437" alt="image" src="https://github.com/user-attachments/assets/0df72782-9e07-4270-b035-7aa51e12babb" />
-
-**Screenshot 4.2 - Jenkins pipeline evidence 2: records the repository or build configuration used by the job.**
-
-<img width="1903" height="912" alt="image" src="https://github.com/user-attachments/assets/01b4db18-8499-427c-b2b6-afc46542c53f" />
-
-**Screenshot 4.3 - Jenkins pipeline evidence 3: documents a pipeline execution or stage-level result.**
-
-<img width="1894" height="924" alt="image" src="https://github.com/user-attachments/assets/bb33226e-0de5-4f07-a4b5-8691d89b05f6" />
-
-**Screenshot 4.4 - Jenkins pipeline evidence 4: captures build output used to review the pipeline progress.**
-
-<img width="1775" height="888" alt="image" src="https://github.com/user-attachments/assets/cc263294-3329-4e8e-9918-73d925667746" />
-
-**Screenshot 4.5 - Jenkins pipeline evidence 5: records another configured pipeline stage or execution result.**
-
-<img width="1775" height="888" alt="image" src="https://github.com/user-attachments/assets/20fc32a5-ca05-4e5f-8920-89435c78c48b" />
-
-**Screenshot 4.6 - Jenkins pipeline evidence 6: documents pipeline output for troubleshooting or validation.**
-
-<img width="1905" height="541" alt="image" src="https://github.com/user-attachments/assets/da036c79-c203-4b7a-bf20-c567913c618e" />
-
-**Screenshot 4.7 - Jenkins pipeline evidence 7: captures the final pipeline status or related execution details.**
-
-<img width="1905" height="541" alt="image" src="https://github.com/user-attachments/assets/24081293-f10e-4f02-bd52-9819155091a8" />
 
 ## 5. GitOps Deployment with Argo CD
 
