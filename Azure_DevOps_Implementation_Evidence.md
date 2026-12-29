@@ -54,35 +54,10 @@ Install Argo CD inside the Amazon EKS cluster to manage Kubernetes deployments u
 
 Configure an Argo CD Application to reference the repository path containing the Kubernetes manifests. Argo CD compares the desired state stored in Git with the live state in EKS and synchronizes changes according to the application's sync policy. Verify that the application reaches **Synced** and **Healthy** status and that its pods are running.
 
-**Evidence:** Argo CD installation, application configuration, synchronization, and deployment screenshots.
+<img width="922" height="112" alt="image" src="https://github.com/user-attachments/assets/4fc9dbb7-d4c7-467c-83c2-9289134e8036" />
 
-**Screenshot 5.1 - Argo CD evidence 1: records installation or configuration steps for the GitOps controller on EKS.**
+<img width="1906" height="321" alt="image" src="https://github.com/user-attachments/assets/8314d88c-6e48-410a-8928-531039141efb" />
 
-<img width="996" height="244" alt="image" src="https://github.com/user-attachments/assets/ab7595e0-960d-4f55-951f-3777c6965a92" />
-
-**Screenshot 5.2 - Argo CD evidence 2: captures the Kubernetes resources or access setup for Argo CD.**
-
-<img width="996" height="244" alt="image" src="https://github.com/user-attachments/assets/79242d1f-55f5-4ac0-ae9d-0c144ba6b5fa" />
-
-**Screenshot 5.3 - Argo CD evidence 3: documents Argo CD application configuration and its Git source.**
-
-<img width="914" height="98" alt="image" src="https://github.com/user-attachments/assets/abd1b1c3-47ab-4ddf-aedf-304215a2074b" />
-
-**Screenshot 5.4 - Argo CD evidence 4: records synchronization or deployment activity managed by Argo CD.**
-
-<img width="1509" height="609" alt="image" src="https://github.com/user-attachments/assets/5352640c-30ff-477b-893b-c12fc12bbe0d" />
-
-**Screenshot 5.5 - Argo CD evidence 5: captures the application resource view used to inspect deployment health.**
-
-<img width="1509" height="609" alt="image" src="https://github.com/user-attachments/assets/57b98a38-daef-4821-b814-4b66a5fc1083" />
-
-**Screenshot 5.6 - Argo CD evidence 6: documents a Kubernetes command or status check associated with GitOps deployment.**
-
-<img width="1332" height="180" alt="image" src="https://github.com/user-attachments/assets/4d945548-b2db-493c-a981-4dd89ffc647f" />
-
-**Screenshot 5.7 - Argo CD evidence 7: records the final application or resource status after deployment.**
-
-<img width="1913" height="688" alt="image" src="https://github.com/user-attachments/assets/096e745a-5453-45bb-b4b9-ffddc8d69831" />
 
 ## 6. Set Up Prometheus and Grafana to Monitor EKS Resources
 
