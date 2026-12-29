@@ -73,6 +73,9 @@ Use the dashboards to inspect relevant metrics such as CPU usage, memory consump
 
 <img width="1905" height="774" alt="image" src="https://github.com/user-attachments/assets/72a7c555-3852-4f0d-ad9a-add2a178bf35" />
 
+<img width="1314" height="71" alt="image" src="https://github.com/user-attachments/assets/85eac455-26d9-4d7e-b2c5-e653fe66c027" />
+<img width="1871" height="902" alt="image" src="https://github.com/user-attachments/assets/9e6e66ca-5d4c-4a30-9585-8fa58276de84" />
+
 
 
 
