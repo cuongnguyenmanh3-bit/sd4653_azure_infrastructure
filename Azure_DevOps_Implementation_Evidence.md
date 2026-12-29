@@ -1,6 +1,6 @@
-# AWS DevOps Assignment - Implementation Evidence
+# Azure DevOps Assignment - Implementation Evidence
 
-This document summarizes the implementation of the AWS DevOps workflow, from source control and infrastructure provisioning through CI/CD, GitOps deployment, and monitoring. The screenshots are retained as evidence for each stage.
+This document summarizes the implementation of the Azure DevOps workflow, from source control and infrastructure provisioning through CI/CD, GitOps deployment, and monitoring. The screenshots are retained as evidence for each stage.
 
 ## 1. Source Code Management
 
@@ -15,25 +15,12 @@ Provision the AWS infrastructure required to run the CI/CD pipeline and Kubernet
 
 **Evidence:** AWS resource configuration and provisioning screenshots.
 
-**Screenshot 2.1 - AWS infrastructure overview: records the resources prepared for the CI/CD and Kubernetes environment.**
+<img width="1861" height="748" alt="image" src="https://github.com/user-attachments/assets/13db2a3d-22f1-4f47-b360-793ed40db2f8" />
 
-<img width="1593" height="634" alt="image" src="https://github.com/user-attachments/assets/940256e4-14e4-42bf-bb6a-e6a760cf6715" />
+<img width="1862" height="961" alt="image" src="https://github.com/user-attachments/assets/2367cbeb-f89c-4d0f-aa1e-081ff22fd23a" />
 
-**Screenshot 2.2 - EC2 provisioning evidence: documents the compute instance used to host Jenkins and related tooling.**
+<img width="1827" height="967" alt="image" src="https://github.com/user-attachments/assets/7c6e80dd-55d9-4f3e-b611-b56f4e890aa4" />
 
-<img width="1908" height="992" alt="image" src="https://github.com/user-attachments/assets/a8c86878-f092-4afe-87a3-dcf762419f7f" />
-
-**Screenshot 2.3 - EKS cluster configuration evidence: records the Kubernetes control-plane setup and cluster details.**
-
-<img width="1901" height="554" alt="image" src="https://github.com/user-attachments/assets/ad08aa84-418b-40c8-ba4b-5cac33ea6273" />
-
-**Screenshot 2.4 - EKS networking or access configuration evidence: documents settings needed to reach and administer the cluster.**
-
-<img width="1912" height="498" alt="image" src="https://github.com/user-attachments/assets/c9ed2be8-e373-4b53-956a-337b70b5304a" />
-
-**Screenshot 2.5 - EKS readiness evidence: captures the configured cluster resources before application deployment.**
-
-<img width="1916" height="449" alt="image" src="https://github.com/user-attachments/assets/cac0dbc7-db42-4f88-aac2-d88157036949" />
 
 ## 3. Install Docker and Jenkins
 
