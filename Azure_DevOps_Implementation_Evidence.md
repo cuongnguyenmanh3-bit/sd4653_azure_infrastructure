@@ -65,28 +65,14 @@ Deploy Prometheus and Grafana for observability of the EKS environment. Promethe
 
 Use the dashboards to inspect relevant metrics such as CPU usage, memory consumption, and pod or node status. Verify that Prometheus targets are healthy and that Grafana can query the configured Prometheus data source.
 
-**Evidence:** Monitoring installation, configuration, and dashboard screenshots.
+<img width="1568" height="539" alt="image" src="https://github.com/user-attachments/assets/7b41d732-21ae-4e04-aae0-a98a3f7f4917" />
 
-**Screenshot 6.1 - Monitoring evidence 1: records Prometheus/Grafana installation or initial configuration.**
+<img width="988" height="183" alt="image" src="https://github.com/user-attachments/assets/5f6f32e5-29f1-4fad-8495-69374eb6b2ed" />
 
-<img width="985" height="257" alt="image" src="https://github.com/user-attachments/assets/8594b982-379a-4411-987b-2cda61328b86" />
+<img width="889" height="136" alt="image" src="https://github.com/user-attachments/assets/b69ce480-c761-4a4b-a00c-3ecaffe4daf5" />
 
-**Screenshot 6.2 - Monitoring evidence 2: captures a command output or status check for monitoring components.**
+<img width="1905" height="774" alt="image" src="https://github.com/user-attachments/assets/72a7c555-3852-4f0d-ad9a-add2a178bf35" />
 
-<img width="1275" height="159" alt="image" src="https://github.com/user-attachments/assets/f1a32a34-0aef-40a9-9274-4f5dda78211f" />
 
-**Screenshot 6.3 - Monitoring evidence 3: documents an additional monitoring configuration or readiness check.**
 
-<img width="1275" height="159" alt="image" src="https://github.com/user-attachments/assets/a24f04c4-57c4-40ab-b707-80ce16495568" />
 
-**Screenshot 6.4 - Monitoring evidence 4: captures the monitoring interface or dashboard used to inspect EKS metrics.**
-
-<img width="1902" height="928" alt="image" src="https://github.com/user-attachments/assets/8373f9c1-93e0-4426-96c3-c19fb9b36a58" />
-
-**Screenshot 6.5 - Monitoring evidence 5: records a monitoring-related command or resource verification.**
-
-<img width="1534" height="164" alt="image" src="https://github.com/user-attachments/assets/6a029d38-a7cd-4f30-8c01-a630c25fd06d" />
-
-**Screenshot 6.6 - Monitoring evidence 6: captures the Grafana or Prometheus view used to examine workload health.**
-
-<img width="1911" height="981" alt="image" src="https://github.com/user-attachments/assets/90b86228-30e9-454c-b22d-63e862e0ae50" />
