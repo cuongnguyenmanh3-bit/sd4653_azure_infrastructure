@@ -1,6 +1,13 @@
-
-# Terraform
+# Terraform cache
 **/.terraform/
+
+# Terraform state
 *.tfstate
 *.tfstate.*
+
+# Terraform plans
 *.tfplan
+
+# Terraform variables containing secrets
+*.tfvars
+*.tfvars.json
